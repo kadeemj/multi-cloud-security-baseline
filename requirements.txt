@@ -1,6 +1,9 @@
-checkov==3.3.30
+# checkov: held at 3.2.531. Later releases (3.2.532 through 3.4.11) pull in ecdsa, which is
+# affected by Minerva (GHSA-wj6h-64fc-37mp) with no patched release. Any bump past 3.2.531,
+# including a Dependabot one, brings ecdsa back (LAV-248).
+checkov==3.2.531
 # Transitive pins for checkov's dependencies, so installs and scanners see patched versions.
-# aiohttp: 3.14.4 clears GHSA-63hf-3vf5-4wqf and the 3.14.x advisories; checkov 3.3.30 caps aiohttp <3.15.
+# aiohttp: 3.14.4 clears GHSA-63hf-3vf5-4wqf and the 3.14.x advisories; checkov 3.2.531 caps aiohttp <4.0.
 aiohttp==3.14.4
 # certifi: GHSA-6q48-6c7w-9gw2, compromised emSign ECC Root CA - G3 intermediates.
 certifi==2026.10.19
@@ -11,6 +14,6 @@ urllib3==2.8.0
 # orjson (via policy-sentry): 3.13.0 clears GHSA-hx9q-6w63-j58v (fixed 3.11.6) and
 # GHSA-pwr2-4v36-6qpr (fixed 3.9.15) (LAV-248). Needs Python >= 3.10.
 orjson==3.13.0
-# ecdsa (via checkov, which only verifies signatures with it): 0.19.2 clears GHSA-9f5j-8jwj-x28g.
-# It does NOT fix GHSA-wj6h-64fc-37mp (Minerva); no patched release exists (LAV-248).
-ecdsa==0.19.2
+# asteval (via checkov, not pinned here): 1.0.6 is still affected by GHSA-89v8-rhwq-hf77 and
+# GHSA-9w56-46f6-3qhx (fixed 1.0.9). checkov pins asteval==1.0.6 exactly (through 3.4.11),
+# so no compatible fix exists yet (LAV-248).
