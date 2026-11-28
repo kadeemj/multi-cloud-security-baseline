@@ -4,3 +4,13 @@ checkov==3.3.30
 aiohttp==3.14.4
 # certifi: GHSA-6q48-6c7w-9gw2, compromised emSign ECC Root CA - G3 intermediates.
 certifi==2026.10.19
+# urllib3 (via checkov, requests, botocore, docker): 2.8.0 clears GHSA-gm62-xv2j-4w53,
+# GHSA-2xpw-w6gg-jr37, GHSA-38jv-5279-wg99, GHSA-qccp-gfcp-xxvc, GHSA-vxq7-64xx-v4gw and
+# GHSA-8988-9cw3-xx77 (LAV-248). Needs Python >= 3.10.
+urllib3==2.8.0
+# orjson (via policy-sentry): 3.13.0 clears GHSA-hx9q-6w63-j58v (fixed 3.11.6) and
+# GHSA-pwr2-4v36-6qpr (fixed 3.9.15) (LAV-248). Needs Python >= 3.10.
+orjson==3.13.0
+# ecdsa (via checkov, which only verifies signatures with it): 0.19.2 clears GHSA-9f5j-8jwj-x28g.
+# It does NOT fix GHSA-wj6h-64fc-37mp (Minerva); no patched release exists (LAV-248).
+ecdsa==0.19.2
